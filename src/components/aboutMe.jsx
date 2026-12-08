@@ -12,7 +12,6 @@ import langsvg from "/lang.svg";
 import githubsvg from "/github.svg";
 import copilotsvg from "/copilot.svg";
 import postgresqlsvg from "/postgresql.svg";
-import central from "/Central_Connecticut_State_University_Seal.png"
 import SpotlightCard from "./SpotlightCard";
 
 
@@ -145,9 +144,8 @@ export function AboutMe(){
 
         <SpotlightCard>
           <h1 className={h1Classname}>Education</h1>
-          <div className={"text-sm xs:text-lg md:text-2xl lg:text-3xl 2xl:text-2xl wl:text-3xl text-white tracking-tighter mt-5 grid grid-cols-3 items-center gap-4 mx-auto max-w-4xl"}>
-            <img className="w-20 xs:w-30 md:w-40 col-span-1 justify-self-end" src={central}/>
-            <p className="col-span-2 text-left">
+          <div className={"text-sm xs:text-lg md:text-2xl lg:text-3xl 2xl:text-2xl wl:text-3xl text-white tracking-tighter mt-5 mx-auto max-w-4xl"}>
+            <p className="text-center">
               Central Connecticut State University<br/>
               B.S. in Computer Science Honors <br/>
               Minor in Mathematics <br/>
