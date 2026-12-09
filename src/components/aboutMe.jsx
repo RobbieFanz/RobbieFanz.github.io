@@ -1,96 +1,20 @@
 import { Skill } from "./skill";
-import reactsvg from "/react.svg";
-import javasvg from "/java.svg";
-import pythonsvg from "/python.svg";
-import javascriptsvg from "/javascript.svg";
-import vscodesvg from "/vscode.svg";
-import claudesvg from "/claude.svg";
-import mongodbsvg from "/mongodb.svg";
-import gcpsvg from "/gcp.svg";
-import fastapisvg from "/fastapi.svg";
-import langsvg from "/lang.svg";
-import githubsvg from "/github.svg";
-import copilotsvg from "/copilot.svg";
-import postgresqlsvg from "/postgresql.svg";
-import SpotlightCard from "./SpotlightCard";
-
+import { GlowCard } from "./GlowCard";
 
 
 export function AboutMe(){
-  const h1Classname="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-center "
-  const pClassname="text-lg xs:text-2xl md:text-3xl lg:text-4xl tracking-tighter text-center "
-  const spotlightcarclass="mt-10 lg:mt-20 mx-3 sm:mx-5 md:mx-15 max-w-8xl justify-self-center "
-     const frameworks = [
-        {
-          label: 'FastAPI',
-          svg: fastapisvg
-        },
-        {
-          label: 'LangChain',
-          svg: langsvg
-        },
-        {
-          label: 'LangGraph',
-          svg: langsvg
-        },
-        {
-          label: 'React',
-          svg: reactsvg
-        },
-    ];
-
-    const tools = [
-        {
-          label: 'VS code',
-          svg: vscodesvg
-        },
-        {
-          label: 'GitHub',
-          svg: githubsvg
-        },
-        {
-          label: 'Copilot',
-          svg: copilotsvg
-        },
-        {
-          label: 'Claude Code',
-          svg: claudesvg
-        }
-    ];
-
-    const langs = [
-        {
-          label: 'Python',
-          svg: pythonsvg
-        },
-        {
-          label: 'JavaScript',
-          svg: javascriptsvg
-        },
-        {
-          label: 'Java',
-          svg: javasvg
-        },        
-    ];
-
-    const database = [
-        {
-          label: 'PostgreSQL',
-          svg: postgresqlsvg
-        },
-        {
-          label: 'MongoDB',
-          svg: mongodbsvg,
-          iconClassName: 'h-8 xs:h-11 w-auto'
-        },
-    ];
-
-    const cloud = [
-        {
-          label: 'Google Cloud',
-          svg: gcpsvg
-        },
-    ];
+  const skills = [
+    { name: 'Languages', items: ['Python', 'JavaScript', 'Java'], className: '2xl:col-span-2' },
+    { name: 'Frameworks', items: ['FastAPI', 'LangChain', 'LangGraph', 'React'], className: '2xl:col-span-2' },
+    { name: 'Tools', items: ['VS code', 'GitHub', 'Copilot', 'Claude Code'], className: '2xl:col-span-2' },
+    { name: 'Database', items: ['PostgreSQL', 'MongoDB'], className: '2xl:col-span-2 2xl:col-start-2' },
+    { name: 'Cloud', items: ['Google Cloud'], className: 'lg:col-span-2 2xl:col-span-2' },
+  ];
+  const certifications = [
+    'Infosys Certified Generative AI Professional',
+    'Infosys Certified Spring Associate',
+    'Infosys Certified React Professional',
+  ];
     return(
     <>
       <h1 className="pt-39 text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-center">About Me</h1>
@@ -100,59 +24,44 @@ export function AboutMe(){
       
       </p>
 
-      <SpotlightCard className={spotlightcarclass}>
-      <h1 className={h1Classname}>Skills</h1>
-      <div className="grid gap-3 xs:gap-10 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-6 justify-items-center items-center">
-
-          <div className="2xl:col-span-2">
-              <Skill items={langs} name='Languages' cols={'grid-cols-3'}/>
-          </div>
-          <div className="2xl:col-span-2">
-              <Skill items={frameworks} name='Frameworks' cols={'grid-cols-2'}/>
-          </div>
-          <div className="2xl:col-span-2">
-              <Skill items={tools} name='Tools' cols={'grid-cols-2'}/>
-          </div>
-
-          <div className="2xl:col-span-2 2xl:col-start-2">
-              <Skill items={database} name='Database' cols={'grid-cols-2'}/>
-          </div>
-
-          <div className="lg:col-span-2 2xl:col-span-2">
-              <Skill items={cloud} name='Cloud' cols={'grid-cols-1'}/>
-          </div>
+      <section className="mt-10 lg:mt-20 mx-3 sm:mx-5 md:mx-15">
+      <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-center">Skills</h2>
+      <div aria-hidden="true" className="mx-auto mt-4 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-400 to-cyan-300"/>
+      <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-6">
+          {skills.map((skill) => (
+            <div key={skill.name} className={skill.className}>
+              <Skill items={skill.items} name={skill.name}/>
+            </div>
+          ))}
       </div>
-      </SpotlightCard>
-      <SpotlightCard className={spotlightcarclass}>
-        <h1 className={h1Classname + " mb-7"}>Experience</h1>
-        <p className={pClassname+" pt-5"}>
-        Software Engineer at Infosys Limited <br/>
-        June 2025 - Present<br/><br/>      
-        </p>
-      </SpotlightCard>
-
-      <div className="grid grid-cols-1 2xl:grid-cols-2 mb-50 mt-10 lg:mt-20 gap-10 lg:gap-20 px-3 sm:px-5 md:px-15 items-center">
-        <SpotlightCard>
-          <h1 className={h1Classname}>Certifications</h1>
-          <p className={pClassname + "mt-5"}>
-          Infosys Certified Generative AI Professional<br/><br/>
-          Infosys Certified Spring Associate<br/><br/>
-          Infosys Certified React Professional<br/><br/>
-          
+      </section>
+      <div className="grid grid-cols-1 gap-4 mx-3 sm:mx-5 md:mx-15 mt-10 lg:mt-20 mb-50 lg:grid-cols-2">
+        <GlowCard className="p-5 xs:p-8 lg:col-span-2">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Experience</h2>
+          <p className="mt-5 text-lg md:text-2xl">
+            Software Engineer at Infosys Limited<br/>
+            <span className="text-indigo-200">June 2025 - Present</span>
           </p>
-        </SpotlightCard>
+        </GlowCard>
 
-        <SpotlightCard>
-          <h1 className={h1Classname}>Education</h1>
-          <div className={"text-sm xs:text-lg md:text-2xl lg:text-3xl 2xl:text-2xl wl:text-3xl text-white tracking-tighter mt-5 mx-auto max-w-4xl"}>
-            <p className="text-center">
-              Central Connecticut State University<br/>
-              B.S. in Computer Science Honors <br/>
-              Minor in Mathematics <br/>
-              Graduated May 2025
-            </p>
-          </div>
-        </SpotlightCard>
+        <GlowCard className="p-5 xs:p-8">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Certifications</h2>
+          <ul className="mt-5 space-y-3 text-lg md:text-xl">
+            {certifications.map((certification) => (
+              <li key={certification}>{certification}</li>
+            ))}
+          </ul>
+        </GlowCard>
+
+        <GlowCard className="p-5 xs:p-8">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight">Education</h2>
+          <p className="mt-5 text-lg md:text-xl">
+            Central Connecticut State University<br/>
+            B.S. in Computer Science Honors<br/>
+            Minor in Mathematics<br/>
+            <span className="text-indigo-200">Graduated May 2025</span>
+          </p>
+        </GlowCard>
       </div>
     </>
     )

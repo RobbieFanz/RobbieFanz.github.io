@@ -1,7 +1,3 @@
-import github from '/github.svg'
-import linkedin from '/linkedin.svg'
-import emailsvg from '/email.svg'
-
 export function Contacts(){
     return(
         <div className="home-page relative z-10 flex w-full">
@@ -15,10 +11,10 @@ export function Contacts(){
                             Please take a look around my portfolio
 
                     </p>
-                    <div className="text-lg md:text-2xl lg:text-3xl mt-5 flex space-x-10 md:space-x-20 tracking-tighter">
-                        <a href="https://github.com/RobbieFanz" target="_blank" className="flex items-center gap-2"><img src={github} alt='github' className="w-8"/>GitHub</a>
-                        <a href="https://www.linkedin.com/in/robert-fanzutti-2b04752a4/" target="_blank" className="flex items-center gap-2"><img src={linkedin} alt='linkedin' className="w-8"/>LinkedIn</a>
-                        <a href="mailto:fanzuttir@gmail.com" className="flex items-center gap-2"><img src={emailsvg} alt="mail" className='w-8'/>Email</a>
+                    <div className="text-lg md:text-2xl lg:text-3xl mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3 md:gap-x-20 tracking-tighter">
+                        <a href="https://github.com/RobbieFanz" target="_blank">GitHub</a>
+                        <a href="https://www.linkedin.com/in/robert-fanzutti-2b04752a4/" target="_blank">LinkedIn</a>
+                        <a href="mailto:fanzuttir@gmail.com">Email</a>
                     </div>
                 </div>
             </div>

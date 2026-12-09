@@ -1,0 +1,54 @@
+.glow-card {
+  --glow-x: 50%;
+  --glow-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(165, 180, 252, 0.25);
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.15), rgba(21, 27, 54, 0.8) 55%, rgba(21, 27, 54, 0.55));
+}
+
+.glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glow-card::before,
+.glow-card::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+.glow-card::before {
+  background: radial-gradient(300px circle at var(--glow-x) var(--glow-y), rgba(165, 180, 252, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.glow-card::after {
+  z-index: 2;
+  border: 1px solid transparent;
+  background: radial-gradient(220px circle at var(--glow-x) var(--glow-y), rgba(165, 243, 252, 0.9), rgba(165, 180, 252, 0.65) 35%, transparent 75%) border-box;
+  mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+@media (hover: hover) {
+  .glow-card:hover::before,
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card::before,
+  .glow-card::after {
+    display: none;
+  }
+}

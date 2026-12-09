@@ -1,10 +1,6 @@
-import SpotlightCard from "./SpotlightCard";
+import { GlowCard } from "./GlowCard";
+import { TechnologyBadge } from "./TechnologyBadge";
 import articleSums from '/Article-Sums.png'
-import python from '/python.svg'
-import email from '/email.svg'
-import github from '/github.svg'
-import Ollama from '/Ollama.svg'
-import SQLite from '/SQLite.svg'
 
 export function Projects(){
     const projects=[
@@ -14,10 +10,10 @@ export function Projects(){
         imgsrc:articleSums,
         link:"https://github.com/RobbieFanz/Article-Sums",
         technologies: [
-            { svg: python, label: "Python" },
-            { svg: Ollama, label: "Ollama" },
-            { svg: SQLite, label: "SQLite" },
-            { svg: github, label: "GitHub" },
+            "Python",
+            "Ollama",
+            "SQLite",
+            "GitHub",
         ]
     },
 ]
@@ -26,7 +22,7 @@ export function Projects(){
         <div className="pt-39">
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-center mb-10">Projects</h1>
             {projects.map((item, index) => (
-                <SpotlightCard key={index} className="group grid grid-cols-1 text-center xl:grid-cols-2 xl:text-left m-3 xs:m-4 md:m-10 gap-2 sm:gap-4 justify-self-center justify-items-center" spotlightColor="rgba(255, 255, 255, 0.11)">
+                <GlowCard key={index} className="grid grid-cols-1 text-center xl:grid-cols-2 xl:text-left m-3 xs:m-4 md:m-10 p-3 xs:p-8 gap-2 sm:gap-4 justify-self-center justify-items-center">
                     <div className={"relative col-span-1 min-w-0 max-w-full self-center "+ (index%2===1 ? "xl:order-last":"")}>
                         <img src={item.imgsrc} className="block rounded-md"/>
                         {item.link && (
@@ -42,26 +38,16 @@ export function Projects(){
                             {item.text}
                         </p>
                         {item.technologies?.length > 0 && (
-                            <ul aria-label="Technologies used" className="flex flex-wrap justify-center gap-y-10 pt-4 xl:justify-start">
+                            <ul aria-label="Technologies used" className="flex flex-wrap justify-center gap-2 pt-4 xl:justify-start">
                                 {item.technologies.map((technology) => (
-                                    <li key={technology.label} className="flex w-9 xs:w-12 justify-center">
-                                        <span
-                                            role="img"
-                                            aria-label={technology.label}
-                                            tabIndex={0}
-                                            className="group/technology relative flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                                        >
-                                            <img src={technology.svg} alt="" className="h-8 w-7 xs:w-8 object-contain" />
-                                            <span aria-hidden="true" className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-20 -translate-x-1/2 rounded bg-[#242424] px-1 py-1 text-center text-xs text-white opacity-0 transition-opacity [overflow-wrap:anywhere] group-hover/technology:opacity-100 group-focus/technology:opacity-100">
-                                                {technology.label}
-                                            </span>
-                                        </span>
-                                    </li>
+                                    <TechnologyBadge key={technology}>
+                                        {technology}
+                                    </TechnologyBadge>
                                 ))}
                             </ul>
                         )}
                     </div>
-                </SpotlightCard>
+                </GlowCard>
             ))}
         </div>
    

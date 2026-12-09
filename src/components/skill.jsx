@@ -1,15 +1,18 @@
-export function Skill({items, name, cols}){
-    
-    return<>
-        
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tighter text-center mt-5 mb-3">{name}</h1>
-        <div className={"grid gap-2 justify-items-center "+cols}>
-            {items.map((item, index) => (
-                <div key={index} className="text-lg md:text-xl lg:text-2xl tracking-tighter text-right flex col-span-1 items-center">
-                {item.label}<img src={item.svg} className={`${item.iconClassName || 'w-7 xs:w-10'} ml-1`}/>
-                </div>
+import { GlowCard } from "./GlowCard";
+import { TechnologyBadge } from "./TechnologyBadge";
+
+export function Skill({items, name}){
+    return <GlowCard className="h-full p-5 xs:p-6">
+        <h3 className="mb-5 flex items-center gap-3 text-xl font-semibold tracking-tight text-white md:text-2xl">
+            <span aria-hidden="true" className="h-7 w-1 rounded-full bg-gradient-to-b from-cyan-300 to-indigo-400"/>
+            {name}
+        </h3>
+        <ul className="flex flex-wrap gap-2">
+            {items.map((item) => (
+                <TechnologyBadge key={item}>
+                    {item}
+                </TechnologyBadge>
             ))}
-            
-        </div>
-    </>
+        </ul>
+    </GlowCard>
 }
