@@ -5,6 +5,14 @@
           --breakpoint-lp: 24rem;
 }
 
+:root {
+  --about-icon-color: oklch(72.317% 0.14687 249.157);
+}
+
+.about-icon {
+  color: var(--about-icon-color);
+}
+
 .home-page {
   min-height: 100vh;
   /* Match the navigation's 4.5em icons and 3em vertical padding. */

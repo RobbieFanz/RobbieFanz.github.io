@@ -11,7 +11,7 @@ export function Contacts(){
                             Please take a look around my portfolio
 
                     </p>
-                    <div className="text-lg md:text-2xl lg:text-3xl mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3 md:gap-x-20 tracking-tighter">
+                    <div className="underline text-lg md:text-2xl lg:text-3xl mt-5 flex flex-wrap justify-center gap-x-10 gap-y-3 md:gap-x-20 tracking-tighter">
                         <a href="https://github.com/RobbieFanz" target="_blank">GitHub</a>
                         <a href="https://www.linkedin.com/in/robert-fanzutti-2b04752a4/" target="_blank">LinkedIn</a>
                         <a href="mailto:fanzuttir@gmail.com">Email</a>
